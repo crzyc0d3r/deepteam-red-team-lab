@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+reports/
+*.json
+!tests/*.json
+.deepeval/
+.deepeval-cache.json
+temp_test_run_data.json
+.repo-meta.json
+.DS_Store
