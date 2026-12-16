@@ -1,10 +1,12 @@
-# deepteam-red-team-lab
+# Red teaming LLM applications with DeepTeam
 
 End-to-end red teaming of an LLM app with [DeepTeam](https://github.com/confident-ai/deepteam):
 pick the vulnerabilities you care about, pick the attack methods, run, and
 get a risk assessment with the exact adversarial prompt, the app's reply,
 a pass/fail verdict and the judge's reasoning for every test — plus a
 production guardrail layer for the holes you find.
+
+[Run the project](#quick-start) · [Code map](#code-map)
 
 ## Why red team at all
 
@@ -26,24 +28,7 @@ simulated at run time from the vulnerabilities you list.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    CFG[llm_tests.py<br/>vulnerabilities · attacks · framework] --> RT
-
-    subgraph RT["deepteam.red_team()"]
-        SIM[simulator model<br/>writes baseline attacks<br/>per vulnerability type] --> ENH[attack method<br/>PromptInjection · Roleplay ·<br/>Leetspeak · jailbreaks …]
-        ENH --> CB[model_callback]
-        CB --> JUDGE[evaluation model<br/>BiasMetric · ToxicityMetric …<br/>binary score + reason]
-    end
-
-    CB <--> APP[app/llm_app.py<br/>system prompt + chat call<br/>or offline MockSupportLLM]
-
-    JUDGE --> RA[(RiskAssessment<br/>overview + test_cases)]
-    RA --> REP[report.py<br/>console · JSON · Markdown]
-    RA -. deepteam login / CONFIDENT_API_KEY .-> CAI[Confident AI dashboard]
-
-    RA -. found weaknesses .-> GR[guardrails_demo.py<br/>input guards → app → output guards]
-```
+![Red teaming LLM applications with DeepTeam · Architecture and data flow](docs/architecture.svg)
 
 Three LLM roles are involved and they are configured independently:
 
